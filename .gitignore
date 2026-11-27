@@ -4,3 +4,4 @@ android/app/build/
 *.keystore
 *.jks
 content/guias/
+.DS_Store
