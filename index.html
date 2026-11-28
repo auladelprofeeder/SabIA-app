@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#8B5CF6">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="examenes.css">
 <title>SabIA</title>
 </head>
 <body>
@@ -78,8 +79,8 @@
   </section>
 
   <section id="quiz" class="vista">
-    <h2 class="titulo">📝 Evaluación</h2>
-    <div id="quizArea" class="card"></div>
+    <h2 class="titulo">📝 Evaluaciones</h2>
+    <div id="quizArea"></div>
   </section>
 </main>
 
@@ -110,6 +111,15 @@
   <iframe id="juegoMarco" class="marco"></iframe>
 </div>
 
+<div id="examen" class="ex-overlay">
+  <div class="ex-top">
+    <button class="mini" onclick="salirExamen()">✕</button>
+    <b id="exTitulo"></b>
+    <span id="exReloj" class="ex-reloj" style="display:none"></span>
+  </div>
+  <div id="exCuerpo" class="ex-cuerpo"></div>
+</div>
+
 <div id="toast"></div>
 
 <script src="vendor/pdfjs/pdf.min.js"></script>
@@ -117,5 +127,6 @@
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
+<script src="js/examenes.js"></script>
 </body>
 </html>
