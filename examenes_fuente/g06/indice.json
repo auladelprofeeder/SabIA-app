@@ -1,1 +1,72 @@
+{
+  "grado": 6,
+  "evaluaciones": [
+    {
+      "id": "s1-e1",
+      "codigo": "S1-E1",
+      "titulo": "Sistemas de numeración antiguos",
+      "lema": "Descifrando los números del pasado",
+      "niveles": {
+        "facil": "Exploradores de símbolos",
+        "medio": "Cazadores de códigos antiguos",
+        "dificil": "Maestros de los jeroglíficos"
+      }
+    },
+    {
+      "id": "s2-e1",
+      "codigo": "S2-E1",
+      "titulo": "Sistema decimal y valor posicional",
+      "lema": "Cada cifra tiene su lugar",
+      "niveles": {
+        "facil": "Ubicando cifras",
+        "medio": "Armando números como un experto",
+        "dificil": "Arquitectos del valor posicional"
+      }
+    },
+    {
+      "id": "s3-e1",
+      "codigo": "S3-E1",
+      "titulo": "Formas de representar un número (posición y suma de valores)",
+      "lema": "Un número, mil disfraces",
+      "niveles": {
+        "facil": "Desarmando números",
+        "medio": "Detectives de la descomposición",
+        "dificil": "Magos de la descomposición"
+      }
+    },
+    {
+      "id": "s3-e2",
+      "codigo": "S3-E2",
+      "titulo": "Notación exponencial",
+      "lema": "El poder del 10",
+      "niveles": {
+        "facil": "Primeros pasos con las potencias",
+        "medio": "Potencia en acción",
+        "dificil": "Superpoder exponencial"
+      }
+    },
+    {
+      "id": "s4-e1",
+      "codigo": "S4-E1",
+      "titulo": "Lectura y escritura de números hasta millones",
+      "lema": "Leyendo el mundo en millones",
+      "niveles": {
+        "facil": "Lectores de cantidades",
+        "medio": "Traductores de números",
+        "dificil": "Maestros del millón"
+      }
+    },
+    {
+      "id": "s4-e2",
+      "codigo": "S4-E2",
+      "titulo": "Miles de millones y billones",
+      "lema": "Números gigantes: ¡al infinito y más allá!",
+      "niveles": {
+        "facil": "Rumbo a los miles de millones",
+        "medio": "Cazadores de gigantes",
+        "dificil": "Conquistadores del billón"
+      }
+    }
+  ]
+}
 
