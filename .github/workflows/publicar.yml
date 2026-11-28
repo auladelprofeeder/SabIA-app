@@ -15,12 +15,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pypdf
+      - run: pip install pypdf python-docx
       - run: python tools/dividir_pdfs.py
+      - run: python tools/convertir_examenes.py
       - name: Crear carpetas
         run: mkdir -p _site qr juegos vendor icons content
       - name: Copiar archivos
-        run: cp -R index.html descargar.html style.css manifest.json sw.js js vendor icons qr content juegos _site/
+        run: cp -R index.html descargar.html style.css examenes.css manifest.json sw.js js vendor icons qr content juegos _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
