@@ -176,7 +176,10 @@ function responderEx(k) {
   if (!ok) bs[q.correcta].classList.add('ok');
   const fb = $('exFb');
   fb.className = 'ex-fb ' + (ok ? 'ok' : 'mal'); fb.style.display = 'block';
-  fb.innerHTML = (ok ? '¡Correcto! ✔️' : 'Incorrecto ❌') + '<br><br>' + exH(ok ? q.retroOk : q.retroMal);
+    const expMal = (q.retroOpc && q.retroOpc[k]) || q.retroMal;
+  fb.innerHTML = ok
+    ? '¡Correcto! ✔️<br><br>' + exH(q.retroOk)
+    : 'Incorrecto ❌<br><br>' + exH(expMal) + '<br><br><b>✅ La correcta era ' + 'ABCD'[q.correcta] + ':</b> ' + exH(q.retroOk);
   const sig = $('exSig'); sig.style.display = 'block';
   sig.textContent = r.idx + 1 < r.preguntas.length ? 'Siguiente ➡️' : 'Ver mi resultado 🏆';
   sig.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
