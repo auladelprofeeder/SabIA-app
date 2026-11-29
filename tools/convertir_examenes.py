@@ -378,7 +378,7 @@ def construir_ev(ev, ident, info):
             d.update(info[(ident, n)])
             d['disponible'] = True
         niveles[n] = d
-    return {'id': ident, 'codigo': ev.get('codigo', ident.upper()), 'titulo': ev.get('titulo', ident.upper()),
+    return {'id': ident, 'guia': ev.get('guia'), 'codigo': ev.get('codigo', ident.upper()), 'titulo': ev.get('titulo', ident.upper()),
             'lema': ev.get('lema', ''), 'niveles': niveles}
 
 
@@ -434,6 +434,7 @@ def main():
             evaluaciones.append(construir_ev({'codigo': ident.upper(), 'titulo': ident.upper()}, ident, info))
         grados[str(int(mg.group(1)))] = {
             'desbloqueo': fuente_idx.get('desbloqueo', True),
+            'guias': fuente_idx.get('guias', []),
             'notaMinima': fuente_idx.get('nota_minima', 3.0),
             'evaluaciones': evaluaciones}
     indice = {'generado': time.strftime('%Y-%m-%d %H:%M'), 'grados': grados}
