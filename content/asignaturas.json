@@ -1,0 +1,51 @@
+{
+  "asignaturas": [
+    {
+      "id": "matematicas",
+      "nombre": "Matemáticas",
+      "icono": "🔢",
+      "grados": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "geometria",
+      "nombre": "Geometría",
+      "icono": "📐",
+      "grados": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "estadistica",
+      "nombre": "Estadística",
+      "icono": "📊",
+      "grados": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "fisica",
+      "nombre": "Física",
+      "icono": "⚛️",
+      "grados": [
+        10,
+        11
+      ]
+    }
+  ]
+}
