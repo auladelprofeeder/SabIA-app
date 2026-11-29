@@ -59,7 +59,7 @@ function pintarGuiasEx() {
     EXI.guias.map((g, i) => {
       const r = resumenEx(EXI.evaluaciones.filter(ev => ev.guia === g.n));
       return '<button class="ex-card" style="--c:' + COLORES[i % COLORES.length] + '" onclick="abrirGuiaEx(' + g.n + ')">' +
-        '<span class="ex-cod">Guía ' + g.n + '</span><b>' + (g.icono ? esc(g.icono) + ' ' : '') + esc(g.titulo) + '</b>' +
+        '<b>' + (g.icono ? esc(g.icono) + ' ' : '') + esc(g.titulo) + '</b>' +
         '<small>' + (r.disp ? '🏅 ' + r.sup + ' de ' + r.disp + ' niveles superados' : '🚧 Próximamente') + '</small></button>';
     }).join('');
 }
