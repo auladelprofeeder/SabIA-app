@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Convierte los examenes en Word (examenes_fuente/gNN/S#-E#_Nivel.docx) a JSON para SabIA.
+"""Convierte los examenes en Word a JSON para SabIA.
 
-Salida:
-  content/examenes/indice.json
-  content/examenes/gNN/<codigo>_<nivel>.json
-  content/examenes/gNN/img/...   (imagenes de los examenes)
-Los titulos y lemas se toman de examenes_fuente/gNN/indice.json.
+Matematicas (como siempre):
+  entrada: examenes_fuente/gNN/S#-E#_Nivel.docx  + examenes_fuente/gNN/indice.json
+  salida : content/examenes/...
+Otras asignaturas (geometria, estadistica, fisica...):
+  entrada: asignaturas/<asignatura>/examenes_fuente/gNN/...
+  salida : content/<asignatura>/examenes/...
+La lista de asignaturas se lee de content/asignaturas.json.
 Los examenes con errores NO se publican y se avisan como error en la pestana Actions.
 """
 import hashlib, html, json, re, shutil, time, unicodedata
@@ -14,8 +16,6 @@ from docx import Document
 from docx.oxml.ns import qn
 from docx.table import Table
 
-FUENTE = Path('examenes_fuente')
-SALIDA = Path('content/examenes')
 NIVELES = ['facil', 'medio', 'dificil']
 NOMBRE_NIVEL = {'facil': 'Fácil', 'medio': 'Medio', 'dificil': 'Difícil'}
 A_BLIP = '{http://schemas.openxmlformats.org/drawingml/2006/main}blip'
@@ -47,6 +47,7 @@ def numeros(txt):
     out.update(int(x) for x in re.findall(r'\d+', t))
     return out
 
+
 def separar_mal(h):
     ms = list(re.finditer(r'(?:^|(?<=[\s>]))([A-D])\)\s*', h))
     out = ['', '', '', '']
@@ -55,6 +56,7 @@ def separar_mal(h):
         t = re.sub(r'(<br>)+$', '', h[m.end():fin].strip()).strip()
         out['ABCD'.index(m.group(1))] = t
     return out
+
 
 def sin_tildes(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
@@ -378,17 +380,36 @@ def construir_ev(ev, ident, info):
             d.update(info[(ident, n)])
             d['disponible'] = True
         niveles[n] = d
-    return {'id': ident, 'guia': ev.get('guia'), 'codigo': ev.get('codigo', ident.upper()), 'titulo': ev.get('titulo', ident.upper()),
-            'lema': ev.get('lema', ''), 'niveles': niveles}
+    return {'id': ident, 'guia': ev.get('guia'), 'codigo': ev.get('codigo', ident.upper()),
+            'titulo': ev.get('titulo', ident.upper()), 'lema': ev.get('lema', ''), 'niveles': niveles}
 
 
-def main():
-    if SALIDA.exists():
-        shutil.rmtree(SALIDA)
-    SALIDA.mkdir(parents=True, exist_ok=True)
+def asignaturas():
+    p = Path('content/asignaturas.json')
+    if p.exists():
+        try:
+            lista = [a['id'] for a in json.loads(p.read_text(encoding='utf-8')).get('asignaturas', [])]
+            if lista:
+                return lista
+        except Exception as e:
+            aviso(p, 'asignaturas.json no es un JSON válido: %s' % e)
+    return ['matematicas']
+
+
+def rutas(asig):
+    if asig == 'matematicas':
+        return Path('examenes_fuente'), Path('content/examenes')
+    return Path('asignaturas') / asig / 'examenes_fuente', Path('content') / asig / 'examenes'
+
+
+def procesar(asig):
+    fuente, salida = rutas(asig)
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True, exist_ok=True)
     grados = {}
     total = 0
-    for gdir in sorted(FUENTE.glob('g*')) if FUENTE.exists() else []:
+    for gdir in sorted(fuente.glob('g*')) if fuente.exists() else []:
         mg = re.match(r'g(\d+)$', gdir.name)
         if not mg or not gdir.is_dir():
             continue
@@ -400,8 +421,8 @@ def main():
             except Exception as e:
                 aviso(pidx, 'indice.json no es un JSON válido: %s' % e)
         info = {}
-        carpeta_img = SALIDA / gdir.name / 'img'
-        (SALIDA / gdir.name).mkdir(parents=True, exist_ok=True)
+        carpeta_img = salida / gdir.name / 'img'
+        (salida / gdir.name).mkdir(parents=True, exist_ok=True)
         for f in sorted(gdir.glob('*.docx')):
             if f.name.startswith('~$'):
                 continue
@@ -418,9 +439,9 @@ def main():
                 continue
             if ex is None:
                 continue
-            archivo = SALIDA / gdir.name / ('%s_%s.json' % (ident, nivel))
-            salida = {'id': ident, 'codigo': codigo, 'nivel': nivel, 'minutos': ex['minutos'], 'preguntas': ex['preguntas']}
-            archivo.write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding='utf-8')
+            archivo = salida / gdir.name / ('%s_%s.json' % (ident, nivel))
+            datos = {'id': ident, 'codigo': codigo, 'nivel': nivel, 'minutos': ex['minutos'], 'preguntas': ex['preguntas']}
+            archivo.write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding='utf-8')
             info[(ident, nivel)] = {'archivo': archivo.as_posix(), 'preguntas': len(ex['preguntas']), 'minutos': ex['minutos']}
             total += 1
 
@@ -437,8 +458,17 @@ def main():
             'guias': fuente_idx.get('guias', []),
             'notaMinima': fuente_idx.get('nota_minima', 3.0),
             'evaluaciones': evaluaciones}
-    indice = {'generado': time.strftime('%Y-%m-%d %H:%M'), 'grados': grados}
-    (SALIDA / 'indice.json').write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding='utf-8')
+    indice = {'generado': time.strftime('%Y-%m-%d %H:%M'), 'asignatura': asig, 'grados': grados}
+    (salida / 'indice.json').write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding='utf-8')
+    return total
+
+
+def main():
+    total = 0
+    for asig in asignaturas():
+        n = procesar(asig)
+        print('Examenes publicados en %s: %d' % (asig, n))
+        total += n
     errores = [a for a in AVISOS if a[0] == 'error']
     print('Examenes publicados:', total, '| con error (no publicados):', len(errores))
 
