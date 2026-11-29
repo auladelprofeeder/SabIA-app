@@ -59,14 +59,14 @@ document.querySelectorAll('.bottom button').forEach(b => b.onclick = () => ir(b.
 /* ---------- grado y asignatura ---------- */
 function pintarGrados() {
   const h = CONFIG.GRADOS.map(g => '<button class="gchip ' + (perfil.grado === g ? 'on' : '') + '" onclick="elegirGrado(' + g + ')">' + g + '°</button>').join('');
-  $('gradosInicio').innerHTML = h; $('gradosContenido').innerHTML = h;
+  ['gradosInicio', 'gradosContenido', 'gradosQuiz', 'gradosJuegos'].forEach(id => { const e = $(id); if (e) e.innerHTML = h; });
   pintarAsignaturas();
 }
 function pintarAsignaturas() {
   const h = perfil.grado
     ? asigsDelGrado(perfil.grado).map(a => '<button class="gchip ' + (asigActual().id === a.id ? 'on' : '') + '" onclick="elegirAsignatura(\'' + a.id + '\')">' + esc(a.icono || '') + ' ' + esc(a.nombre) + '</button>').join('')
     : '<small>Primero elige tu grado 👆</small>';
-  ['asigInicio', 'asigContenido'].forEach(id => { const e = $(id); if (e) e.innerHTML = h; });
+  ['asigInicio', 'asigContenido', 'asigQuiz', 'asigJuegos'].forEach(id => { const e = $(id); if (e) e.innerHTML = h; });
 }
 function actualizarSaludo() {
   $('saludo').textContent = perfil.grado ? 'Grado ' + perfil.grado + '° · ' + asigActual().nombre : 'Tu tutor de estudio';
@@ -309,7 +309,7 @@ async function cargarQuiz() {
 async function cargarJuegos() {
   let j = [];
   try { const r = await fetch(url('content/juegos.json'), { cache: 'no-cache' }); if (r.ok) j = (await r.json()).juegos || []; } catch (e) {}
-  j = j.filter(x => !x.asignatura || x.asignatura === asigActual().id);
+  j = j.filter(x => (!x.asignatura || x.asignatura === asigActual().id) && (!x.grados || x.grados.includes(Number(perfil.grado))));
   $('listaJuegos').innerHTML = j.length
     ? j.map(x => '<div class="juego-card" onclick="abrirJuego(\'' + esc(x.ruta) + '\',\'' + esc(x.titulo) + '\')"><i>' + esc(x.icono || '🎮') + '</i><div><b>' + esc(x.titulo) + '</b><br><small>' + esc(x.descripcion || '') + '</small></div></div>').join('')
     : vacio('🎮', '¡Los juegos llegan pronto! Prepárate para retar a tus amigos');
