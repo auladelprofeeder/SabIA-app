@@ -4,12 +4,12 @@
     {
       "id": "s1-e1",
       "codigo": "S1-E1",
-      "titulo": "Sistemas de numeración antiguos (egipcio, griego, chino y romano)",
+      "titulo": "Sistemas de numeración antiguos",
       "lema": "Descifrando los números del mundo antiguo",
       "niveles": {
-        "facil": "S1-E1 · Descifrando los números del mundo antiguo · Fácil",
-        "medio": "S1-E1 · Descifrando los números del mundo antiguo · Medio",
-        "dificil": "S1-E1 · Descifrando los números del mundo antiguo · Difícil"
+        "facil": "Explorador de símbolos",
+        "medio": "Descifrador de códigos",
+        "dificil": "Maestro del pasado"
       }
     },
     {
@@ -18,20 +18,20 @@
       "titulo": "Sistema decimal y valor posicional",
       "lema": "Cada cifra en su lugar: el poder de la posición",
       "niveles": {
-        "facil": "S2-E2 · Cada cifra en su lugar: el poder de la posición · Fácil",
-        "medio": "S2-E2 · Cada cifra en su lugar: el poder de la posición · Medio",
-        "dificil": "S2-E2 · Cada cifra en su lugar: el poder de la posición · Difícil"
+        "facil": "Cifras en su sitio",
+        "medio": "Detective de posiciones",
+        "dificil": "Rey del valor posicional"
       }
     },
     {
       "id": "s3-e3",
       "codigo": "S3-E3",
-      "titulo": "Del número a su notación (por posición, suma y exponencial)",
+      "titulo": "Del número a su notación",
       "lema": "Los tres disfraces de un número",
       "niveles": {
-        "facil": "S3-E3 · Los tres disfraces de un número · Fácil",
-        "medio": "S3-E3 · Los tres disfraces de un número · Medio",
-        "dificil": "S3-E3 · Los tres disfraces de un número · Difícil"
+        "facil": "Disfraz al descubierto",
+        "medio": "Cambio de look",
+        "dificil": "Maestro del disfraz"
       }
     },
     {
@@ -40,20 +40,20 @@
       "titulo": "De la notación al número",
       "lema": "Misión: descubre el número secreto",
       "niveles": {
-        "facil": "S3-E4 · Misión: descubre el número secreto · Fácil",
-        "medio": "S3-E4 · Misión: descubre el número secreto · Medio",
-        "dificil": "S3-E4 · Misión: descubre el número secreto · Difícil"
+        "facil": "Cazador de pistas",
+        "medio": "Agente secreto",
+        "dificil": "Jefe de la misión"
       }
     },
     {
       "id": "s4-e5",
       "codigo": "S4-E5",
-      "titulo": "Lectura y escritura de números hasta millones",
+      "titulo": "Números hasta los millones",
       "lema": "Rumbo al millón: leer y escribir números",
       "niveles": {
-        "facil": "S4-E5 · Rumbo al millón: leer y escribir números · Fácil",
-        "medio": "S4-E5 · Rumbo al millón: leer y escribir números · Medio",
-        "dificil": "S4-E5 · Rumbo al millón: leer y escribir números · Difícil"
+        "facil": "Camino al millón",
+        "medio": "Escalando millones",
+        "dificil": "Cumbre del millón"
       }
     },
     {
@@ -62,9 +62,9 @@
       "titulo": "Miles de millones y billones",
       "lema": "Gigantes numéricos: de mil millones a billones",
       "niveles": {
-        "facil": "S4-E6 · Gigantes numéricos: de mil millones a billones · Fácil",
-        "medio": "S4-E6 · Gigantes numéricos: de mil millones a billones · Medio",
-        "dificil": "S4-E6 · Gigantes numéricos: de mil millones a billones · Difícil"
+        "facil": "Gigantes a la vista",
+        "medio": "Domador de gigantes",
+        "dificil": "Rey de los billones"
       }
     }
   ]
