@@ -233,6 +233,8 @@ def leer_examen(ruta, prefijo, carpeta_img):
     ctx_buf = []
     ctx_prev = ''
     mismo = False
+    ctx_nums = set()
+    ctx_por_n = {}
     ok_total = True
 
     def cerrar():
@@ -262,10 +264,11 @@ def leer_examen(ruta, prefijo, carpeta_img):
             continue
         if q is None and RE_OMITIR.match(plano):
             continue
-        m = RE_CTX.match(plano)
+        m = RE_SIT.match(plano)
         if m:
             estado = 'CTX'
             ctx_buf = []
+            ctx_nums = numeros(m.group(1))
             h = a_html(quitar_prefijo(segs, m.end()))
             if h:
                 ctx_buf.append(h)
@@ -276,13 +279,21 @@ def leer_examen(ruta, prefijo, carpeta_img):
         m = RE_PREG.match(plano)
         if m:
             cerrar()
-            if ctx_buf:
+            n_preg = int(m.group(1))
+            if ctx_buf and ctx_nums:
+                for k in ctx_nums:
+                    ctx_por_n[k] = '<br>'.join(ctx_buf)
+                ctx_buf = []
+                ctx_nums = set()
+            if n_preg in ctx_por_n:
+                contexto = ctx_por_n[n_preg]
+            elif ctx_buf:
                 contexto = '<br>'.join(ctx_buf)
             elif mismo:
                 contexto = ctx_prev
             else:
                 contexto = ''
-            q = {'n': int(m.group(1)), 'contexto': contexto, 'texto': a_html(quitar_prefijo(segs, m.end())),
+            q = {'n': n_preg, 'contexto': contexto, 'texto': a_html(quitar_prefijo(segs, m.end())),
                  'opciones': ['', '', '', ''], 'correcta': None, 'retroOk': '', 'retroMal': ''}
             preguntas.append(q)
             ctx_prev = contexto
@@ -290,11 +301,6 @@ def leer_examen(ruta, prefijo, carpeta_img):
             mismo = False
             estado = 'Q'
             destino = 'texto'
-            continue
-        if estado == 'CTX':
-            ctx_buf.append(a_html(segs))
-            continue
-        if q is None:
             continue
 
         if destino in ('texto', 0, 1, 2, 3):
