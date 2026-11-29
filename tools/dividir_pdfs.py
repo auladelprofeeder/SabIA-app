@@ -1,21 +1,50 @@
-"""Divide cada PDF de guias_fuente/gNN/<tema>/<guia>.pdf en partes y crea content/indice.json."""
+"""Divide cada PDF de guias_fuente/gNN/<tema>/<guia>.pdf en partes y crea el indice de guias.
+
+Matematicas (como siempre):
+  entrada: guias_fuente/gNN/<tema>/<guia>.pdf
+  salida : content/guias/...  y  content/indice.json
+Otras asignaturas (geometria, estadistica, fisica...):
+  entrada: asignaturas/<asignatura>/guias_fuente/gNN/<tema>/<guia>.pdf
+  salida : content/<asignatura>/guias/...  y  content/<asignatura>/indice.json
+La lista de asignaturas se lee de content/asignaturas.json.
+"""
 import json, re, shutil, time
 from pathlib import Path
 from pypdf import PdfReader, PdfWriter
 
-FUENTE = Path('guias_fuente')
-SALIDA = Path('content/guias')
 PAGS_POR_PARTE = 5
+
 
 def bonito(nombre):
     t = re.sub(r'^\d+[_\-\s]+', '', nombre).replace('_', ' ').replace('-', ' ').strip()
     return t[:1].upper() + t[1:]
 
-def main():
-    indice = {'generado': time.strftime('%Y-%m-%d %H:%M'), 'grados': {}}
-    if SALIDA.exists():
-        shutil.rmtree(SALIDA)
-    for gdir in sorted(FUENTE.glob('g*')):
+
+def asignaturas():
+    p = Path('content/asignaturas.json')
+    if p.exists():
+        try:
+            lista = [a['id'] for a in json.loads(p.read_text(encoding='utf-8')).get('asignaturas', [])]
+            if lista:
+                return lista
+        except Exception as e:
+            print('::warning::asignaturas.json no es valido:', e)
+    return ['matematicas']
+
+
+def rutas(asig):
+    if asig == 'matematicas':
+        return Path('guias_fuente'), Path('content/guias'), Path('content/indice.json')
+    return (Path('asignaturas') / asig / 'guias_fuente', Path('content') / asig / 'guias',
+            Path('content') / asig / 'indice.json')
+
+
+def procesar(asig):
+    fuente, salida, destino = rutas(asig)
+    indice = {'generado': time.strftime('%Y-%m-%d %H:%M'), 'asignatura': asig, 'grados': {}}
+    if salida.exists():
+        shutil.rmtree(salida)
+    for gdir in sorted(fuente.glob('g*')) if fuente.exists() else []:
         m = re.match(r'g(\d+)$', gdir.name)
         if not m or not gdir.is_dir():
             continue
@@ -25,7 +54,7 @@ def main():
             for pdf in sorted(tdir.glob('*.pdf')):
                 lector = PdfReader(str(pdf))
                 n = len(lector.pages)
-                base = SALIDA / gdir.name / tdir.name / pdf.stem
+                base = salida / gdir.name / tdir.name / pdf.stem
                 base.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(pdf, base / 'completo.pdf')
                 partes = []
@@ -45,9 +74,19 @@ def main():
             if guias:
                 temas.append({'id': tdir.name, 'titulo': bonito(tdir.name), 'guias': guias})
         indice['grados'][str(int(m.group(1)))] = {'temas': temas}
-    Path('content').mkdir(exist_ok=True)
-    Path('content/indice.json').write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding='utf-8')
-    print('Guias procesadas:', sum(len(t['guias']) for g in indice['grados'].values() for t in g['temas']))
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding='utf-8')
+    return sum(len(t['guias']) for g in indice['grados'].values() for t in g['temas'])
+
+
+def main():
+    total = 0
+    for asig in asignaturas():
+        n = procesar(asig)
+        print('Guias procesadas en %s: %d' % (asig, n))
+        total += n
+    print('Guias procesadas (total):', total)
+
 
 if __name__ == '__main__':
     main()
