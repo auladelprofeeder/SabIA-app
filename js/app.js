@@ -8,6 +8,15 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const pad = g => String(g).padStart(2, '0');
 const vacio = (i, t) => '<div class="vacio"><i>' + i + '</i><p>' + t + '</p></div>';
 
+/* ---------- asignaturas (se leen de content/asignaturas.json) ---------- */
+const ASIG_DEFECTO = [{ id: 'matematicas', nombre: 'Matemáticas', icono: '🔢', grados: [6, 7, 8, 9, 10, 11] }];
+let ASIGS = ASIG_DEFECTO;
+const asigActual = () => ASIGS.find(a => a.id === perfil.asignatura) || ASIGS[0];
+const asigEsBase = () => asigActual().id === 'matematicas';
+const asigPrefijo = () => asigEsBase() ? 'content/' : 'content/' + asigActual().id + '/';
+const asigClave = () => asigEsBase() ? '' : asigActual().id + ':';
+const asigsDelGrado = g => ASIGS.filter(a => a.grados.includes(Number(g)));
+
 /* ---------- almacenamiento local (IndexedDB) ---------- */
 function idb() {
   return new Promise((ok, err) => {
@@ -22,7 +31,7 @@ async function idbDel(k) { const db = await idb(); return new Promise(ok => { co
 
 /* ---------- perfil, XP y racha ---------- */
 let perfil = JSON.parse(localStorage.getItem('perfil') || 'null') ||
-  { grado: null, xp: 0, racha: 0, ultimoDia: null, hechas: {}, codigo: 'EST-' + Math.random().toString(36).slice(2, 8).toUpperCase() };
+  { grado: null, asignatura: 'matematicas', xp: 0, racha: 0, ultimoDia: null, hechas: {}, codigo: 'EST-' + Math.random().toString(36).slice(2, 8).toUpperCase() };
 const dia = (d = new Date()) => d.toLocaleDateString('en-CA');
 function guardarPerfil() { localStorage.setItem('perfil', JSON.stringify(perfil)); pintarChips(); }
 function actualizarRacha() {
@@ -47,24 +56,54 @@ function ir(v) {
 }
 document.querySelectorAll('.bottom button').forEach(b => b.onclick = () => ir(b.dataset.v));
 
+/* ---------- grado y asignatura ---------- */
 function pintarGrados() {
   const h = CONFIG.GRADOS.map(g => '<button class="gchip ' + (perfil.grado === g ? 'on' : '') + '" onclick="elegirGrado(' + g + ')">' + g + '°</button>').join('');
   $('gradosInicio').innerHTML = h; $('gradosContenido').innerHTML = h;
+  pintarAsignaturas();
+}
+function pintarAsignaturas() {
+  const h = perfil.grado
+    ? asigsDelGrado(perfil.grado).map(a => '<button class="gchip ' + (asigActual().id === a.id ? 'on' : '') + '" onclick="elegirAsignatura(\'' + a.id + '\')">' + esc(a.icono || '') + ' ' + esc(a.nombre) + '</button>').join('')
+    : '<small>Primero elige tu grado 👆</small>';
+  ['asigInicio', 'asigContenido'].forEach(id => { const e = $(id); if (e) e.innerHTML = h; });
+}
+function actualizarSaludo() {
+  $('saludo').textContent = perfil.grado ? 'Grado ' + perfil.grado + '° · ' + asigActual().nombre : 'Tu tutor de estudio';
+  $('chatInput').placeholder = 'Escribe tu duda de ' + asigActual().nombre.toLowerCase() + '...';
+}
+async function cambioDeContexto() {
+  contextoTema = '';
+  await cargarIndice(); pintarTemas(); cargarQuiz(); cargarJuegos();
 }
 function elegirGrado(g) {
-  perfil.grado = g; guardarPerfil(); pintarGrados();
-  $('saludo').textContent = 'Grado ' + g + '° · ¡a darle!';
-  pintarTemas(); cargarQuiz();
+  perfil.grado = g;
+  if (!asigsDelGrado(g).some(a => a.id === perfil.asignatura)) perfil.asignatura = 'matematicas';
+  guardarPerfil(); pintarGrados(); actualizarSaludo(); cambioDeContexto();
+}
+function elegirAsignatura(id) {
+  perfil.asignatura = id; guardarPerfil(); pintarAsignaturas(); actualizarSaludo(); cambioDeContexto();
+}
+async function cargarAsignaturas() {
+  try {
+    const r = await fetch(url('content/asignaturas.json'), { cache: 'no-cache' });
+    if (r.ok) {
+      const d = await r.json();
+      if (d.asignaturas && d.asignaturas.length) { ASIGS = d.asignaturas; await idbSet('asignaturas', ASIGS); return; }
+    }
+  } catch (e) {}
+  ASIGS = (await idbGet('asignaturas')) || ASIG_DEFECTO;
 }
 
 /* ---------- índice de guías (viene de GitHub Pages) ---------- */
 let indice = { grados: {} };
 async function cargarIndice() {
+  const k = 'indice' + (asigEsBase() ? '' : ':' + asigActual().id);
   try {
-    const r = await fetch(url('content/indice.json'), { cache: 'no-cache' });
-    if (r.ok) { indice = await r.json(); await idbSet('indice', indice); return; }
+    const r = await fetch(url(asigPrefijo() + 'indice.json'), { cache: 'no-cache' });
+    if (r.ok) { indice = await r.json(); await idbSet(k, indice); return; }
   } catch (e) {}
-  indice = (await idbGet('indice')) || { grados: {} };
+  indice = (await idbGet(k)) || { grados: {} };
 }
 const temasGrado = () => (indice.grados[perfil.grado] || { temas: [] }).temas;
 
@@ -72,7 +111,7 @@ async function pintarTemas() {
   const cont = $('listaTemas');
   if (!perfil.grado) { cont.innerHTML = vacio('🎓', 'Elige tu grado arriba para ver tus guías'); return; }
   const temas = temasGrado();
-  if (!temas.length) { cont.innerHTML = vacio('🚧', 'Aún no hay guías para este grado. ¡Pronto habrá!'); return; }
+  if (!temas.length) { cont.innerHTML = vacio('🚧', 'Aún no hay guías de ' + esc(asigActual().nombre) + ' para este grado. ¡Pronto habrá!'); return; }
   const desc = (await idbGet('descargadas')) || {};
   cont.innerHTML = temas.map((t, ti) => '<div class="tema" style="--c:' + COLORES[ti % COLORES.length] + '"><h3>' + esc(t.titulo) + '</h3>' +
     t.guias.map((g, gi) => {
@@ -189,8 +228,8 @@ function menu(items) {
 function menuInicial() {
   menu([
     ['✏️ Tengo un ejercicio', () => { msg('bot', '¡Perfecto! Escríbelo o toca 📎 para enviar una foto.'); $('chatInput').focus(); }],
-    ['📖 No entiendo un tema', () => { msg('bot', 'Cuéntame qué tema de mates se te está dificultando 🤔'); $('chatInput').focus(); }],
-    ['🔄 Quiero repasar', () => enviar('Quiero repasar un tema de matemáticas de mi grado. Hazme preguntas.')]
+    ['📖 No entiendo un tema', () => { msg('bot', 'Cuéntame qué tema se te está dificultando 🤔'); $('chatInput').focus(); }],
+    ['🔄 Quiero repasar', () => enviar('Quiero repasar un tema de ' + asigActual().nombre.toLowerCase() + ' de mi grado. Hazme preguntas.')]
   ]);
 }
 function escribiendo() {
@@ -230,14 +269,15 @@ async function enviar(forzado) {
   msg('yo', texto || '📎 Foto del ejercicio', f && f.preview);
   const previo = historial.slice(0, -1);
   const imagen = f ? { base64: f.base64, mimeType: f.mime } : null;
-  const guardar = () => cola('cola_chat', { texto, previo, ctx: contextoTema, grado: perfil.grado });
+  const asig = asigActual().nombre;
+  const guardar = () => cola('cola_chat', { texto, previo, ctx: contextoTema, grado: perfil.grado, asig });
   if (!navigator.onLine) {
     if (f) return msg('bot', 'Sin conexión: las fotos necesitan internet. Inténtalo cuando tengas señal 📶');
     guardar(); return msg('bot', 'Sin conexión. Guardé tu pregunta 📥 y la respondo cuando vuelva el internet.');
   }
   const esp = escribiendo();
   try {
-    const r = await api('tutor', texto, previo, contextoTema, imagen, perfil.grado);
+    const r = await api('tutor', texto, previo, contextoTema, imagen, perfil.grado, asig);
     esp.remove(); msg('bot', r.exito ? r.respuesta : '⚠️ ' + r.respuesta); sumarXP(2);
     menu([['✅ Entendí, ¿qué sigue?', () => enviar('Sí, entendí. ¿Qué sigue?')], ['🤔 No entendí', () => enviar('No entendí, explícamelo de otra forma')]]);
   } catch (e) {
@@ -252,43 +292,24 @@ async function pedirTutoria() {
   if (!navigator.onLine) return toast('Necesitas internet para pedir la tutoría');
   const ult = [...historial].reverse().find(m => m.rol === 'user');
   try {
-    const r = await api('tutoria', n, contextoTema || ('Grado ' + (perfil.grado || '?')), ult ? ult.texto : '');
+    const r = await api('tutoria', n, contextoTema || (asigActual().nombre + ' · Grado ' + (perfil.grado || '?')), ult ? ult.texto : '');
     $('nombreTutoria').value = ''; msg('bot', (r.exito ? '✅ ' : '⚠️ ') + r.mensaje); ir('tutor');
   } catch (e) { toast('No se pudo enviar. Intenta de nuevo'); }
 }
 
-/* ---------- evaluación ---------- */
+/* ---------- evaluación (la versión actual vive en js/examenes.js) ---------- */
 let quiz = [], resp = [];
 async function cargarQuiz() {
   const a = $('quizArea');
   if (!perfil.grado) { a.innerHTML = vacio('🎓', 'Elige tu grado para ver tu evaluación'); return; }
-  try {
-    const r = await fetch(url('content/quiz/g' + pad(perfil.grado) + '.json'), { cache: 'no-cache' });
-    if (!r.ok) throw 0;
-    quiz = await r.json(); await idbSet('quiz' + perfil.grado, quiz);
-  } catch (e) { quiz = (await idbGet('quiz' + perfil.grado)) || []; }
-  if (!quiz.length) { a.innerHTML = vacio('📝', 'Aún no hay evaluación para este grado. ¡Pronto!'); return; }
-  resp = new Array(quiz.length).fill(null);
-  a.innerHTML = quiz.map((q, i) => '<div class="pregunta"><h4>' + (i + 1) + '. ' + esc(q.pregunta) + '</h4>' +
-    q.opciones.map((o, j) => '<div class="op" onclick="elegirOp(' + i + ',' + j + ',this)">' + esc(o) + '</div>').join('') + '</div>').join('') +
-    '<button class="btn grande" onclick="enviarQuiz()">Enviar respuestas 🚀</button><div id="quizRes"></div>';
-}
-function elegirOp(i, j, el) {
-  resp[i] = j; el.parentElement.querySelectorAll('.op').forEach(o => o.classList.remove('sel')); el.classList.add('sel');
-}
-async function enviarQuiz() {
-  if (resp.includes(null)) return toast('Responde todas las preguntas');
-  const puntaje = quiz.filter((q, i) => resp[i] === q.correcta).length;
-  sumarXP(puntaje * 10);
-  $('quizRes').innerHTML = '<div class="res">🎉 Obtuviste ' + puntaje + ' de ' + quiz.length + ' · +' + (puntaje * 10) + ' XP</div>';
-  cola('cola_res', { codigo: perfil.codigo, grado: 'Grado ' + perfil.grado, puntaje, total: quiz.length });
-  vaciarColas();
+  a.innerHTML = vacio('📝', 'Aún no hay evaluación para este grado. ¡Pronto!');
 }
 
 /* ---------- juegos ---------- */
 async function cargarJuegos() {
   let j = [];
   try { const r = await fetch(url('content/juegos.json'), { cache: 'no-cache' }); if (r.ok) j = (await r.json()).juegos || []; } catch (e) {}
+  j = j.filter(x => !x.asignatura || x.asignatura === asigActual().id);
   $('listaJuegos').innerHTML = j.length
     ? j.map(x => '<div class="juego-card" onclick="abrirJuego(\'' + esc(x.ruta) + '\',\'' + esc(x.titulo) + '\')"><i>' + esc(x.icono || '🎮') + '</i><div><b>' + esc(x.titulo) + '</b><br><small>' + esc(x.descripcion || '') + '</small></div></div>').join('')
     : vacio('🎮', '¡Los juegos llegan pronto! Prepárate para retar a tus amigos');
@@ -301,7 +322,7 @@ async function vaciarColas() {
   if (!navigator.onLine) return;
   const ch = cola('cola_chat'); localStorage.setItem('cola_chat', '[]');
   for (const x of ch) {
-    try { const r = await api('tutor', x.texto, x.previo, x.ctx, null, x.grado); msg('bot', r.exito ? r.respuesta : '⚠️ ' + r.respuesta); }
+    try { const r = await api('tutor', x.texto, x.previo, x.ctx, null, x.grado, x.asig); msg('bot', r.exito ? r.respuesta : '⚠️ ' + r.respuesta); }
     catch (e) { cola('cola_chat', x); }
   }
   const rs = cola('cola_res'); localStorage.setItem('cola_res', '[]');
@@ -313,10 +334,13 @@ window.addEventListener('online', () => { pintarChips(); vaciarColas(); });
 window.addEventListener('offline', pintarChips);
 
 window.addEventListener('load', async () => {
-  actualizarRacha(); pintarChips(); pintarGrados();
-  if (perfil.grado) $('saludo').textContent = 'Grado ' + perfil.grado + '° · ¡a darle!';
+  actualizarRacha(); pintarChips();
+  await cargarAsignaturas();
+  if (!ASIGS.some(a => a.id === perfil.asignatura)) perfil.asignatura = ASIGS[0].id;
+  if (perfil.grado && !asigsDelGrado(perfil.grado).some(a => a.id === perfil.asignatura)) perfil.asignatura = 'matematicas';
+  guardarPerfil(); pintarGrados(); actualizarSaludo();
   if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';
-  msg('bot', '¡Hola! Soy SabIA 🤖 Te ayudo con cualquier tema de matemáticas. Elige una opción o escribe abajo.');
+  msg('bot', '¡Hola! Soy SabIA 🤖 Te ayudo con ' + asigActual().nombre + '. Elige una opción o escribe abajo.');
   menuInicial();
   await cargarIndice(); pintarTemas(); cargarQuiz(); cargarJuegos(); vaciarColas();
   if ('serviceWorker' in navigator && !esNativa()) navigator.serviceWorker.register('sw.js');
