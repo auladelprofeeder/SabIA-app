@@ -4,69 +4,68 @@
     {
       "id": "s1-e1",
       "codigo": "S1-E1",
-      "titulo": "Sistemas de numeración antiguos",
-      "lema": "Descifrando los números del pasado",
+      "titulo": "Sistemas de numeración antiguos (egipcio, griego, chino y romano)",
+      "lema": "Descifrando los números del mundo antiguo",
       "niveles": {
-        "facil": "Exploradores de símbolos",
-        "medio": "Cazadores de códigos antiguos",
-        "dificil": "Maestros de los jeroglíficos"
+        "facil": "S1-E1 · Descifrando los números del mundo antiguo · Fácil",
+        "medio": "S1-E1 · Descifrando los números del mundo antiguo · Medio",
+        "dificil": "S1-E1 · Descifrando los números del mundo antiguo · Difícil"
       }
     },
     {
-      "id": "s2-e1",
-      "codigo": "S2-E1",
+      "id": "s2-e2",
+      "codigo": "S2-E2",
       "titulo": "Sistema decimal y valor posicional",
-      "lema": "Cada cifra tiene su lugar",
+      "lema": "Cada cifra en su lugar: el poder de la posición",
       "niveles": {
-        "facil": "Ubicando cifras",
-        "medio": "Armando números como un experto",
-        "dificil": "Arquitectos del valor posicional"
+        "facil": "S2-E2 · Cada cifra en su lugar: el poder de la posición · Fácil",
+        "medio": "S2-E2 · Cada cifra en su lugar: el poder de la posición · Medio",
+        "dificil": "S2-E2 · Cada cifra en su lugar: el poder de la posición · Difícil"
       }
     },
     {
-      "id": "s3-e1",
-      "codigo": "S3-E1",
-      "titulo": "Formas de representar un número (posición y suma de valores)",
-      "lema": "Un número, mil disfraces",
+      "id": "s3-e3",
+      "codigo": "S3-E3",
+      "titulo": "Del número a su notación (por posición, suma y exponencial)",
+      "lema": "Los tres disfraces de un número",
       "niveles": {
-        "facil": "Desarmando números",
-        "medio": "Detectives de la descomposición",
-        "dificil": "Magos de la descomposición"
+        "facil": "S3-E3 · Los tres disfraces de un número · Fácil",
+        "medio": "S3-E3 · Los tres disfraces de un número · Medio",
+        "dificil": "S3-E3 · Los tres disfraces de un número · Difícil"
       }
     },
     {
-      "id": "s3-e2",
-      "codigo": "S3-E2",
-      "titulo": "Notación exponencial",
-      "lema": "El poder del 10",
+      "id": "s3-e4",
+      "codigo": "S3-E4",
+      "titulo": "De la notación al número",
+      "lema": "Misión: descubre el número secreto",
       "niveles": {
-        "facil": "Primeros pasos con las potencias",
-        "medio": "Potencia en acción",
-        "dificil": "Superpoder exponencial"
+        "facil": "S3-E4 · Misión: descubre el número secreto · Fácil",
+        "medio": "S3-E4 · Misión: descubre el número secreto · Medio",
+        "dificil": "S3-E4 · Misión: descubre el número secreto · Difícil"
       }
     },
     {
-      "id": "s4-e1",
-      "codigo": "S4-E1",
+      "id": "s4-e5",
+      "codigo": "S4-E5",
       "titulo": "Lectura y escritura de números hasta millones",
-      "lema": "Leyendo el mundo en millones",
+      "lema": "Rumbo al millón: leer y escribir números",
       "niveles": {
-        "facil": "Lectores de cantidades",
-        "medio": "Traductores de números",
-        "dificil": "Maestros del millón"
+        "facil": "S4-E5 · Rumbo al millón: leer y escribir números · Fácil",
+        "medio": "S4-E5 · Rumbo al millón: leer y escribir números · Medio",
+        "dificil": "S4-E5 · Rumbo al millón: leer y escribir números · Difícil"
       }
     },
     {
-      "id": "s4-e2",
-      "codigo": "S4-E2",
+      "id": "s4-e6",
+      "codigo": "S4-E6",
       "titulo": "Miles de millones y billones",
-      "lema": "Números gigantes: ¡al infinito y más allá!",
+      "lema": "Gigantes numéricos: de mil millones a billones",
       "niveles": {
-        "facil": "Rumbo a los miles de millones",
-        "medio": "Cazadores de gigantes",
-        "dificil": "Conquistadores del billón"
+        "facil": "S4-E6 · Gigantes numéricos: de mil millones a billones · Fácil",
+        "medio": "S4-E6 · Gigantes numéricos: de mil millones a billones · Medio",
+        "dificil": "S4-E6 · Gigantes numéricos: de mil millones a billones · Difícil"
       }
     }
   ]
 }
-
