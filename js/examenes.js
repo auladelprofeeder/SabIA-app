@@ -10,6 +10,7 @@ const EX_NIVELES = [
 let EXI = null;
 let exRun = null;
 let exPrecargado = false;
+let exGuia = null;
 
 const exH = h => String(h || '').replace(/src="content\//g, 'src="' + BASE + 'content/');
 const exNota = n => Number(n).toFixed(1).replace('.', ',');
@@ -34,21 +35,63 @@ async function cargarExamenes() {
   if (!EXI || !EXI.evaluaciones || !EXI.evaluaciones.length) {
     a.innerHTML = vacio('📝', 'Aún no hay evaluaciones para este grado. ¡Pronto!'); return;
   }
-  pintarListaEx();
+    exGuia = null;
+   pintarListaEx();
   precargarExamenes();
 }
 
-function pintarListaEx() {
-  const a = $('quizArea');
-  a.innerHTML = '<p class="ex-sub">Elige una evaluación y supera sus tres niveles 💪</p>' +
-    EXI.evaluaciones.map((ev, i) => {
-      const sup = EX_NIVELES.filter(n => { const m = exMejor(ev.id, n.k); return m !== null && m >= notaMin(); }).length;
-      const disp = EX_NIVELES.filter(n => ev.niveles[n.k] && ev.niveles[n.k].disponible).length;
-      return '<button class="ex-card" style="--c:' + COLORES[i % COLORES.length] + '" onclick="verNiveles(' + i + ')">' +
-        '<span class="ex-cod">' + esc(ev.codigo) + '</span><b>' + esc(ev.titulo) + '</b>' +
-        (ev.lema ? '<em>“' + esc(ev.lema) + '”</em>' : '') +
-        '<small>' + (disp ? '🏅 ' + sup + ' de 3 niveles superados' : '🚧 Próximamente') + '</small></button>';
+function resumenEx(evs) {
+  let sup = 0, disp = 0;
+  evs.forEach(ev => EX_NIVELES.forEach(n => {
+    const nv = ev.niveles[n.k];
+    if (nv && nv.disponible) {
+      disp++;
+      const m = exMejor(ev.id, n.k);
+      if (m !== null && m >= notaMin()) sup++;
+    }
+  }));
+  return { sup: sup, disp: disp };
+}
+
+function pintarGuiasEx() {
+  exGuia = null;
+  $('quizArea').innerHTML = '<p class="ex-sub">Elige una guía para ver sus evaluaciones 📚</p>' +
+    EXI.guias.map((g, i) => {
+      const r = resumenEx(EXI.evaluaciones.filter(ev => ev.guia === g.n));
+      return '<button class="ex-card" style="--c:' + COLORES[i % COLORES.length] + '" onclick="abrirGuiaEx(' + g.n + ')">' +
+        '<span class="ex-cod">Guía ' + g.n + '</span><b>' + (g.icono ? esc(g.icono) + ' ' : '') + esc(g.titulo) + '</b>' +
+        '<small>' + (r.disp ? '🏅 ' + r.sup + ' de ' + r.disp + ' niveles superados' : '🚧 Próximamente') + '</small></button>';
     }).join('');
+}
+
+function abrirGuiaEx(n) {
+  const r = resumenEx(EXI.evaluaciones.filter(ev => ev.guia === n));
+  if (!r.disp) return toast('🚧 Esta guía llega pronto');
+  exGuia = n;
+  pintarListaEx();
+}
+
+function pintarListaEx() {
+  const conGuias = EXI.guias && EXI.guias.length;
+  if (conGuias && exGuia === null) return pintarGuiasEx();
+  let cab = '';
+  if (conGuias) {
+    const g = EXI.guias.find(x => x.n === exGuia);
+    cab = '<button class="mini gris ex-atras" onclick="pintarGuiasEx()">← Guías</button>' +
+      '<div class="ex-cab"><span class="ex-cod">Guía ' + exGuia + '</span><h3>' + esc(g ? g.titulo : '') + '</h3></div>';
+  }
+  $('quizArea').innerHTML = cab + '<p class="ex-sub">Elige una evaluación y supera sus tres niveles 💪</p>' +
+    EXI.evaluaciones.map((ev, i) => ({ ev: ev, i: i }))
+      .filter(o => !conGuias || o.ev.guia === exGuia)
+      .map(o => {
+        const ev = o.ev, i = o.i;
+        const sup = EX_NIVELES.filter(n => { const m = exMejor(ev.id, n.k); return m !== null && m >= notaMin(); }).length;
+        const disp = EX_NIVELES.filter(n => ev.niveles[n.k] && ev.niveles[n.k].disponible).length;
+        return '<button class="ex-card" style="--c:' + COLORES[i % COLORES.length] + '" onclick="verNiveles(' + i + ')">' +
+          '<span class="ex-cod">' + esc(ev.codigo) + '</span><b>' + esc(ev.titulo) + '</b>' +
+          (ev.lema ? '<em>“' + esc(ev.lema) + '”</em>' : '') +
+          '<small>' + (disp ? '🏅 ' + sup + ' de 3 niveles superados' : '🚧 Próximamente') + '</small></button>';
+      }).join('');
 }
 
 function nivelAbierto(ev, j) {
