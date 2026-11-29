@@ -1,8 +1,22 @@
 {
   "grado": 6,
+  "guias": [
+    { "n": 1, "titulo": "Sistemas de numeración", "icono": "🏺" },
+    { "n": 2, "titulo": "Operaciones entre naturales (suma y resta)", "icono": "➕" },
+    { "n": 3, "titulo": "Operaciones entre naturales II (multiplicación y división)", "icono": "✖️" },
+    { "n": 4, "titulo": "Operaciones entre naturales III (potenciación y radicación)", "icono": "🚀" },
+    { "n": 5, "titulo": "Múltiplos y divisores de un número y números primos", "icono": "🔑" },
+    { "n": 6, "titulo": "MCD y MCM", "icono": "🧩" },
+    { "n": 7, "titulo": "Lógica matemática", "icono": "🧠" },
+    { "n": 8, "titulo": "Conjuntos", "icono": "🔵" },
+    { "n": 9, "titulo": "Conjuntos II", "icono": "🟣" },
+    { "n": 10, "titulo": "Números fraccionarios", "icono": "🍕" },
+    { "n": 11, "titulo": "Números decimales", "icono": "🔢" }
+  ],
   "evaluaciones": [
     {
       "id": "s1-e1",
+      "guia": 1,
       "codigo": "S1-E1",
       "titulo": "Sistemas de numeración antiguos",
       "lema": "Descifrando los números del mundo antiguo",
@@ -14,6 +28,7 @@
     },
     {
       "id": "s2-e2",
+      "guia": 1,
       "codigo": "S2-E2",
       "titulo": "Sistema decimal y valor posicional",
       "lema": "Cada cifra en su lugar: el poder de la posición",
@@ -25,6 +40,7 @@
     },
     {
       "id": "s3-e3",
+      "guia": 1,
       "codigo": "S3-E3",
       "titulo": "Del número a su notación",
       "lema": "Los tres disfraces de un número",
@@ -36,6 +52,7 @@
     },
     {
       "id": "s3-e4",
+      "guia": 1,
       "codigo": "S3-E4",
       "titulo": "De la notación al número",
       "lema": "Misión: descubre el número secreto",
@@ -47,6 +64,7 @@
     },
     {
       "id": "s4-e5",
+      "guia": 1,
       "codigo": "S4-E5",
       "titulo": "Números hasta los millones",
       "lema": "Rumbo al millón: leer y escribir números",
@@ -58,6 +76,7 @@
     },
     {
       "id": "s4-e6",
+      "guia": 1,
       "codigo": "S4-E6",
       "titulo": "Miles de millones y billones",
       "lema": "Gigantes numéricos: de mil millones a billones",
