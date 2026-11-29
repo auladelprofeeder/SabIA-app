@@ -78,7 +78,7 @@ function pintarListaEx() {
   if (conGuias) {
     const g = EXI.guias.find(x => x.n === exGuia);
     cab = '<button class="mini gris ex-atras" onclick="pintarGuiasEx()">← Guías</button>' +
-      '<div class="ex-cab"><span class="ex-cod">Guía ' + exGuia + '</span><h3>' + esc(g ? g.titulo : '') + '</h3></div>';
+      '<div class="ex-cab"><h3>' + esc(g ? g.titulo : '') + '</h3></div>';
   }
   $('quizArea').innerHTML = cab + '<p class="ex-sub">Elige una evaluación y supera sus tres niveles 💪</p>' +
     EXI.evaluaciones.map((ev, i) => ({ ev: ev, i: i }))
