@@ -365,6 +365,7 @@ def leer_examen(ruta, prefijo, carpeta_img):
         return None
     for x in preguntas:
         x.pop('_ok', None)
+        x['retroOpc'] = separar_mal(x['retroMal'])
     return {'minutos': minutos, 'preguntas': preguntas}
 
 
