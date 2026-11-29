@@ -1,4 +1,4 @@
-const V = 'sabia-v3';
+const V = 'sabia-v4';
 const SHELL = ['./', 'index.html', 'style.css', 'examenes.css', 'manifest.json', 'js/sitio.js', 'js/config.js', 'js/api.js', 'js/app.js', 'js/examenes.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k))))));
