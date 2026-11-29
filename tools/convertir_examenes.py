@@ -273,6 +273,14 @@ def leer_examen(ruta, prefijo, carpeta_img):
             if h:
                 ctx_buf.append(h)
             continue
+        m = RE_CTX.match(plano)
+        if m:
+            estado = 'CTX'
+            ctx_buf = []
+            h = a_html(quitar_prefijo(segs, m.end()))
+            if h:
+                ctx_buf.append(h)
+            continue
         if RE_MISMO.match(plano):
             mismo = True
             continue
@@ -301,6 +309,11 @@ def leer_examen(ruta, prefijo, carpeta_img):
             mismo = False
             estado = 'Q'
             destino = 'texto'
+            continue
+        if estado == 'CTX':
+            ctx_buf.append(a_html(segs))
+            continue
+        if q is None:
             continue
 
         if destino in ('texto', 0, 1, 2, 3):
