@@ -1,4 +1,4 @@
-/* SabIA - Evaluaciones por niveles con desbloqueo progresivo.
+/* SabIA - Evaluaciones por asignatura, guía y niveles con desbloqueo progresivo.
    Se carga DESPUES de app.js y reemplaza la antigua pestaña de evaluación. */
 'use strict';
 
@@ -14,7 +14,7 @@ let exGuia = null;
 
 const exH = h => String(h || '').replace(/src="content\//g, 'src="' + BASE + 'content/');
 const exNota = n => Number(n).toFixed(1).replace('.', ',');
-const exClave = (id, k) => 'g' + perfil.grado + ':' + id + ':' + k;
+const exClave = (id, k) => asigClave() + 'g' + perfil.grado + ':' + id + ':' + k;
 const exProg = () => JSON.parse(localStorage.getItem('ex_prog') || '{}');
 const notaMin = () => (EXI && EXI.notaMinima) || 3;
 function exMejor(id, k) { const p = exProg()[exClave(id, k)]; return p ? p.mejor : null; }
@@ -25,18 +25,20 @@ function cargarQuiz() { return cargarExamenes(); }
 async function cargarExamenes() {
   const a = $('quizArea');
   if (!perfil.grado) { a.innerHTML = vacio('🎓', 'Elige tu grado para ver tus evaluaciones'); return; }
+  const kIdx = 'examenes_indice' + (asigEsBase() ? '' : ':' + asigActual().id);
   let data = null;
   try {
-    const r = await fetch(url('content/examenes/indice.json'), { cache: 'no-cache' });
-    if (r.ok) { data = await r.json(); await idbSet('examenes_indice', data); }
+    const r = await fetch(url(asigPrefijo() + 'examenes/indice.json'), { cache: 'no-cache' });
+    if (r.ok) { data = await r.json(); await idbSet(kIdx, data); }
   } catch (e) {}
-  if (!data) data = await idbGet('examenes_indice');
+  if (!data) data = await idbGet(kIdx);
   EXI = data && data.grados ? data.grados[String(perfil.grado)] : null;
   if (!EXI || !EXI.evaluaciones || !EXI.evaluaciones.length) {
-    a.innerHTML = vacio('📝', 'Aún no hay evaluaciones para este grado. ¡Pronto!'); return;
+    a.innerHTML = vacio('📝', 'Aún no hay evaluaciones de ' + esc(asigActual().nombre) + ' para este grado. ¡Pronto!'); return;
   }
-    exGuia = null;
-   pintarListaEx();
+  exGuia = null;
+  exPrecargado = false;
+  pintarListaEx();
   precargarExamenes();
 }
 
@@ -219,7 +221,7 @@ function responderEx(k) {
   if (!ok) bs[q.correcta].classList.add('ok');
   const fb = $('exFb');
   fb.className = 'ex-fb ' + (ok ? 'ok' : 'mal'); fb.style.display = 'block';
-    const expMal = (q.retroOpc && q.retroOpc[k]) || q.retroMal;
+  const expMal = (q.retroOpc && q.retroOpc[k]) || q.retroMal;
   fb.innerHTML = ok
     ? '¡Correcto! ✔️<br><br>' + exH(q.retroOk)
     : 'Incorrecto ❌<br><br>' + exH(expMal) + '<br><br><b>✅ La correcta era ' + 'ABCD'[q.correcta] + ':</b> ' + exH(q.retroOk);
@@ -265,7 +267,8 @@ async function terminarExamen(porTiempo) {
     '<button class="btn grande alt" onclick="reintentarEx()">🔄 Intentar de nuevo</button>' +
     '<button class="btn grande gris" onclick="salirExamen()">Volver a los niveles</button></div>';
   $('exCuerpo').scrollTop = 0;
-  const datos = { nombre: perfil.nombre, grado: perfil.grado, codigo: r.ev.codigo, titulo: r.ev.titulo,
+  const datos = { nombre: perfil.nombre, grado: perfil.grado, asignatura: asigActual().nombre, codigo: r.ev.codigo,
+                  titulo: asigActual().nombre + ' · ' + r.ev.titulo,
                   nivel: r.n.nombre, puntaje: r.puntaje, total: total, nota: nota, segundos: seg,
                   tiempoAgotado: !!porTiempo, respuestas: resp };
   const est = await enviarResultadoEx(datos);
