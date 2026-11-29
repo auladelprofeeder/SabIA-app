@@ -47,6 +47,14 @@ def numeros(txt):
     out.update(int(x) for x in re.findall(r'\d+', t))
     return out
 
+def separar_mal(h):
+    ms = list(re.finditer(r'(?:^|(?<=[\s>]))([A-D])\)\s*', h))
+    out = ['', '', '', '']
+    for i, m in enumerate(ms):
+        fin = ms[i + 1].start() if i + 1 < len(ms) else len(h)
+        t = re.sub(r'(<br>)+$', '', h[m.end():fin].strip()).strip()
+        out['ABCD'.index(m.group(1))] = t
+    return out
 
 def sin_tildes(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
