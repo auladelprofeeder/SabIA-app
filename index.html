@@ -12,7 +12,7 @@
 <body>
 <header class="top">
   <div class="brand"><span class="logo">🤖</span>
-    <div><h1>SabIA</h1><p id="saludo">Tu tutor de Matemáticas</p></div></div>
+    <div><h1>SabIA</h1><p id="saludo">Tu tutor de estudio</p></div></div>
   <div class="chips">
     <span class="chip" id="chipRacha">🔥 0</span>
     <span class="chip" id="chipXP">⭐ 0</span>
@@ -24,9 +24,11 @@
   <section id="inicio" class="vista activa">
     <div class="card hero">
       <h2>¡Hola! Soy SabIA 🚀</h2>
-      <p>No te doy las respuestas: te ayudo a <b>descubrirlas</b>. Mates de 6° a 11°, guías, juegos y retos. ¡Vamos!</p>
+      <p>No te doy las respuestas: te ayudo a <b>descubrirlas</b>. Matemáticas, geometría, estadística y física de 6° a 11°: guías, juegos y retos. ¡Vamos!</p>
       <h3>¿En qué grado estás?</h3>
       <div class="gchips" id="gradosInicio"></div>
+            <h3>¿Qué asignatura?</h3>
+      <div class="gchips" id="asigInicio"></div>
       <div class="acciones">
         <button class="btn" onclick="ir('contenido')">📚 Ver guías</button>
         <button class="btn alt" onclick="ir('tutor')">🤖 Hablar con SabIA</button>
@@ -48,6 +50,7 @@
   <section id="contenido" class="vista">
     <h2 class="titulo">📚 Guías de trabajo</h2>
     <div class="gchips" id="gradosContenido"></div>
+        <div class="gchips" id="asigContenido"></div>
     <div id="listaTemas"></div>
   </section>
 
