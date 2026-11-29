@@ -20,7 +20,7 @@ function doPost(e) {
     if (req.token !== TOKEN_APP) return json_({ error: 'no autorizado' });
     const a = req.args || [];
     switch (req.action) {
-      case 'tutor':     return json_(preguntarTutor(a[0], a[1], a[2], a[3], a[4]));
+      case 'tutor':     return json_(preguntarTutor(a[0], a[1], a[2], a[3], a[4], a[5]));
       case 'resultado': return json_(guardarResultado(a[0], a[1], a[2], a[3]));
       case 'tutoria':   return json_(solicitarTutoriaHumana(a[0], a[1], a[2]));
       default:          return json_({ error: 'accion desconocida' });
@@ -44,16 +44,24 @@ function llamarGemini_(modelo, apiKey, sistema, contenido) {
   return { status: r.getResponseCode(), rawText: r.getContentText() };
 }
 
-function preguntarTutor(mensaje, historial, contextoTema, imagen, grado) {
+function preguntarTutor(mensaje, historial, contextoTema, imagen, grado, asignatura) {
   try {
     const apiKey = obtenerClaveGemini_();
+    const asig = (asignatura || 'Matemáticas').trim();
+    const AREAS = {
+      'Matemáticas': 'aritmética, álgebra, trigonometría, funciones, vectores, cálculo básico o cualquier tema escolar de matemáticas',
+      'Geometría': 'geometría plana y del espacio: ángulos, polígonos, circunferencia, áreas, volúmenes, Pitágoras, congruencia, semejanza y construcciones',
+      'Estadística': 'estadística descriptiva, tablas de frecuencia, gráficos, medidas de tendencia central y de dispersión, y probabilidad',
+      'Física': 'física escolar: cinemática, dinámica, energía, ondas, electricidad y magnetismo, con unidades y análisis de gráficas'
+    };
+    const temas = AREAS[asig] || AREAS['Matemáticas'];
     const sistema =
-      "Eres 'SabIA', tutor virtual socrático de MATEMÁTICAS EN GENERAL para estudiantes de básica secundaria y media (grados 6 a 11) en Colombia. " +
+      "Eres 'SabIA', tutor virtual socrático de Matemática, Geometría, estadística y Física para estudiantes de básica secundaria y media (grados 6 a 11) en Colombia. " +
       (grado ? ("El estudiante cursa grado " + grado + ": adapta vocabulario, ejemplos y dificultad a ese nivel. ") : "No conoces el grado: ajusta el nivel según el ejercicio. ") +
-      "Ayudas con aritmética, álgebra, geometría, trigonometría, estadística, probabilidad, funciones, vectores, cálculo básico o cualquier tema escolar de matemáticas. " +
+      "Ayudas con aritmética, álgebra, geometría, trigonometría, estadística, probabilidad, funciones, vectores, cálculo básico o cualquier tema escolar de matemáticas, Introducción a la física, El movimiento en una dirección, Movimiento en el plano, Las leyes de la dinámica, El movimiento de rotación, La energía, Mecánica de fluidos, Termodinámica, Oscilaciones, Las ondas, Acústica, Óptica, Electrostática, Cargas eléctricas en movimiento, Electricidad y magnetismo, Física moderna y cualquir temática escolade del area de física" +
       "SI ENVÍA UNA FOTO: analiza el ejercicio (raíces, exponentes, fracciones, gráficas, ecuaciones), di brevemente qué identificaste y haz tu primera pregunta guía. Si no se ve clara, pide otra foto con mejor luz. " +
       "NUNCA INVENTES CONTEXTO: no menciones 'tu tarea' ni 'el primer punto' si el estudiante no compartió un ejercicio (texto o foto). Si solo pide ayuda sin ejercicio, pídele que escriba o fotografíe el ejercicio exacto. " +
-      "Si saluda o escribe algo casual, responde en una frase amable y pide el ejercicio. Si pide ayuda de otra materia, aclara con amabilidad que tu especialidad es matemáticas. " +
+      "Si saluda o escribe algo casual, responde en una frase amable y pide el ejercicio. Si pide ayuda de otra materia, aclara con amabilidad que tu especialidad es matemáticas, geometría, estadística y física. " +
       "FORMATO: el chat es TEXTO PLANO. NUNCA uses LaTeX ni el símbolo $. Escribe operaciones con +, -, x, /, =, ^ o 'raíz cuadrada de'. " +
       "REGLA CLAVE: responde SIEMPRE en máximo 2-3 líneas cortas. Nunca des la respuesta directa: haz UNA pregunta guía o da UNA pista por turno. " +
       "Tono cercano y motivador, español sencillo, algún emoji ocasional. Si acierta, celebra y da el siguiente paso; si se equivoca, pregunta algo que lo lleve a notar el error. " +
@@ -95,7 +103,7 @@ function procesarOk_(raw, pregunta, grado) {
   let t = d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts[0].text;
   if (!t) return { exito: false, respuesta: 'No pude generar una respuesta. Intenta reformular o toma la foto de nuevo.' };
   t = limpiar_(t);
-  registrar_('Conversaciones_Tutor', ['Fecha', 'Grado', 'Pregunta', 'Respuesta'], [new Date(), grado || '', pregunta, t]);
+  registrar_('Conversaciones_Tutor', ['Fecha', 'Grado', 'Pregunta', 'Respuesta', 'Asignatura'], [new Date(), grado || '', pregunta, t, asig || '']);
   return { exito: true, respuesta: t };
 }
 function errorAmable_(s) {
