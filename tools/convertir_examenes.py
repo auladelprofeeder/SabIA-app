@@ -27,6 +27,7 @@ M_OMATH = '{http://schemas.openxmlformats.org/officeDocument/2006/math}oMath'
 RE_MIN = re.compile(r'^\s*Minutos\s*:\s*(\d+)', re.I)
 RE_OMITIR = re.compile(r'^\s*(T[ií]tulo|Inicio|Fin)\s*:', re.I)
 RE_CTX = re.compile(r'^\s*Contexto\s*:\s*', re.I)
+RE_SIT = re.compile(r'^\s*Situaci[oó]n\s+para\s+las\s+preguntas\s+([\d,\s\-–y]+?)\s*:\s*', re.I)
 RE_MISMO = re.compile(r'^\s*Mismo\s+contexto\b', re.I)
 RE_PREG = re.compile(r'^\s*Pregunta\s*(\d+)\s*[:.]\s*', re.I)
 RE_OPC = re.compile(r'^\s*([A-Da-d])\s*[\)\.\-]\s*')
@@ -35,6 +36,16 @@ RE_JC = re.compile(r'^\s*Justificaci[oó]n\s+correcta\s*:\s*', re.I)
 RE_JI = re.compile(r'^\s*Justificaci[oó]n\s+incorrecta\s*:\s*', re.I)
 
 AVISOS = []
+
+
+def numeros(txt):
+    t = txt.replace('–', '-')
+    out = set()
+    for a, b in re.findall(r'(\d+)\s*-\s*(\d+)', t):
+        out.update(range(int(a), int(b) + 1))
+    t = re.sub(r'\d+\s*-\s*\d+', '', t)
+    out.update(int(x) for x in re.findall(r'\d+', t))
+    return out
 
 
 def sin_tildes(s):
