@@ -157,6 +157,89 @@
         "medio": "El cambio exacto",
         "dificil": "Súper compradores"
       }
-    }
+        {
+      "id": "s1-e13",
+      "guia": 3,
+      "codigo": "S1-E13",
+      "titulo": "La multiplicación: concepto y términos",
+      "lema": "Sumar muchas veces, ¡pero más rápido!",
+      "niveles": {
+        "facil": "Sumo y multiplico",
+        "medio": "Factores en acción",
+        "dificil": "Maestros de los factores"
+      }
+    },
+    {
+      "id": "s1-e14",
+      "guia": 3,
+      "codigo": "S1-E14",
+      "titulo": "Multiplicar paso a paso",
+      "lema": "Productos parciales sin enredos",
+      "niveles": {
+        "facil": "Paso a paso, sin miedo",
+        "medio": "Cazador de productos",
+        "dificil": "Reyes del algoritmo"
+      }
+    },
+    {
+      "id": "s2-e15",
+      "guia": 3,
+      "codigo": "S2-E15",
+      "titulo": "La división: concepto y división exacta",
+      "lema": "Repartir en partes iguales",
+      "niveles": {
+        "facil": "¡A repartir!",
+        "medio": "Dividendo al ataque",
+        "dificil": "Expertos en repartir"
+      }
+    },
+    {
+      "id": "s2-e16",
+      "guia": 3,
+      "codigo": "S2-E16",
+      "titulo": "Dividir con cociente y residuo",
+      "lema": "Lo que toca y lo que sobra",
+      "niveles": {
+        "facil": "¿Cuánto toca y cuánto sobra?",
+        "medio": "Cazador de residuos",
+        "dificil": "Maestros de la división"
+      }
+    },
+    {
+      "id": "s2-e17",
+      "guia": 3,
+      "codigo": "S2-E17",
+      "titulo": "Relación fundamental y verificación",
+      "lema": "¿Está bien tu división? ¡Compruébalo!",
+      "niveles": {
+        "facil": "Compruebo mi división",
+        "medio": "Detective de divisiones",
+        "dificil": "Jueces de la división"
+      }
+    },
+    {
+      "id": "s3-e18",
+      "guia": 3,
+      "codigo": "S3-E18",
+      "titulo": "Problemas de multiplicar o dividir",
+      "lema": "¿Multiplico o divido? Tú decides",
+      "niveles": {
+        "facil": "¿Multiplico o divido?",
+        "medio": "Problemas del barrio",
+        "dificil": "Solucionadores expertos"
+      }
+    },
+    {
+      "id": "s3-e19",
+      "guia": 3,
+      "codigo": "S3-E19",
+      "titulo": "Problemas combinados y razonamientos",
+      "lema": "Más pasos, más ingenio",
+      "niveles": {
+        "facil": "Problemas de dos pasos",
+        "medio": "¿Quién tiene la razón?",
+        "dificil": "Genios del razonamiento"
+      }
+    }  
   ]
 }
