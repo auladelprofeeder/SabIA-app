@@ -84,7 +84,80 @@
         "facil": "Gigantes a la vista",
         "medio": "Domador de gigantes",
         "dificil": "Rey de los billones"
+        }
+      },
+      {
+      "id": "s1-e7",
+      "guia": 2,
+      "codigo": "S1-E7",
+      "titulo": "La adición: reagrupar y resolver problemas",
+      "lema": "Suma, reagrupa y resuelve",
+      "niveles": {
+        "facil": "¡A sumar y reagrupar!",
+        "medio": "Sumas en acción",
+        "dificil": "Súper sumadores"
       }
+    },
+    {
+      "id": "s2-e8",
+      "guia": 2,
+      "codigo": "S2-E8",
+      "titulo": "Propiedades de la adición",
+      "lema": "Los trucos que hacen más fácil sumar",
+      "niveles": {
+        "facil": "Los 4 trucos de la suma",
+        "medio": "Sumo rápido con trucos",
+        "dificil": "Maestros de los trucos"
+      }
+    },
+    {
+      "id": "s3-e9",
+      "guia": 2,
+      "codigo": "S3-E9",
+      "titulo": "La resta: desagrupar y comprobar con la suma",
+      "lema": "Resta sin enredos y comprueba con la suma",
+      "niveles": {
+        "facil": "¡A restar sin enredos!",
+        "medio": "Desagrupar es genial",
+        "dificil": "Reyes de la resta"
+      }
+    },
+    {
+      "id": "s3-e10",
+      "guia": 2,
+      "codigo": "S3-E10",
+      "titulo": "Problemas de resta: comparar, quitar y completar",
+      "lema": "¿Cuántos más? ¿Cuánto falta?",
+      "niveles": {
+        "facil": "Quito, comparo y completo",
+        "medio": "La resta en la vida real",
+        "dificil": "Detectives de datos"
+      }
+    },
+    {
+      "id": "s4-e11",
+      "guia": 2,
+      "codigo": "S4-E11",
+      "titulo": "Sumas y restas combinadas con paréntesis",
+      "lema": "El orden de las operaciones",
+      "niveles": {
+        "facil": "Sumas y restas en orden",
+        "medio": "Paréntesis al rescate",
+        "dificil": "Maestros del paréntesis"
+      }
+    },
+    {
+      "id": "s4-e12",
+      "guia": 2,
+      "codigo": "S4-E12",
+      "titulo": "Problemas de compras, precios y cambio",
+      "lema": "Cuentas claras en la tienda",
+      "niveles": {
+        "facil": "Vamos de compras",
+        "medio": "El cambio exacto",
+        "dificil": "Súper compradores"
+      }
+    }
     }
   ]
 }
