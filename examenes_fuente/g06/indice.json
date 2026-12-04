@@ -240,6 +240,90 @@
         "facil": "Problemas de dos pasos",
         "medio": "¿Quién tiene la razón?",
         "dificil": "Genios del razonamiento"
+         }
+       },
+      {
+      "id": "s1-e20",
+      "guia": 4,
+      "codigo": "S1-E20",
+      "titulo": "Los secretos de la potencia",
+      "lema": "Base, exponente y potencia: ¡descúbrelos!",
+      "niveles": {
+        "facil": "Explorador de potencias",
+        "medio": "Cazador de exponentes",
+        "dificil": "Campeón del exponente"
+      }
+    },
+    {
+      "id": "s1-e21",
+      "guia": 4,
+      "codigo": "S1-E21",
+      "titulo": "Potencias en acción",
+      "lema": "Áreas, volúmenes y números que crecen",
+      "niveles": {
+        "facil": "Potencias que crecen",
+        "medio": "Cuadrados y cubos en acción",
+        "dificil": "Maestros del crecimiento"
+      }
+    },
+    {
+      "id": "s2-e22",
+      "guia": 4,
+      "codigo": "S2-E22",
+      "titulo": "El truco de los exponentes",
+      "lema": "Multiplica y divide potencias con un solo truco",
+      "niveles": {
+        "facil": "Aprendiz de trucos",
+        "medio": "Mago de los exponentes",
+        "dificil": "Gran maestro del truco"
+      }
+    },
+    {
+      "id": "s2-e23",
+      "guia": 4,
+      "codigo": "S2-E23",
+      "titulo": "Potencias con superpoderes",
+      "lema": "Una potencia dentro de otra potencia",
+      "niveles": {
+        "facil": "Poder doble",
+        "medio": "Superpotencias en acción",
+        "dificil": "Héroes de las potencias"
+      }
+    },
+    {
+      "id": "s3-e24",
+      "guia": 4,
+      "codigo": "S3-E24",
+      "titulo": "Detectives de raíces",
+      "lema": "Encuentra la raíz, exacta o no",
+      "niveles": {
+        "facil": "Detective novato",
+        "medio": "Cazador de raíces",
+        "dificil": "Detective estrella"
+      }
+    },
+    {
+      "id": "s3-e25",
+      "guia": 4,
+      "codigo": "S3-E25",
+      "titulo": "Potencia y raíz: ida y vuelta",
+      "lema": "Una deshace lo que la otra hace",
+      "niveles": {
+        "facil": "Voy y vuelvo",
+        "medio": "Deshago potencias",
+        "dificil": "Maestros de la inversa"
+      }
+    },
+    {
+      "id": "s4-e26",
+      "guia": 4,
+      "codigo": "S4-E26",
+      "titulo": "Misión: potencias y raíces",
+      "lema": "Usa todo lo que sabes para cumplir la misión",
+      "niveles": {
+        "facil": "Agente en práctica",
+        "medio": "Agente en misión",
+        "dificil": "Agente de élite"
       }
     }  
   ]
