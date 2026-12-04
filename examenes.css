@@ -59,3 +59,8 @@
 .doc-table th, .doc-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; }
 .doc-table th { background: #ede9fe; }
 sup { font-size: .75em; line-height: 0; }
+.rad { white-space: nowrap; }
+.rad-s { font-size: 1.1em; }
+.rad-c { display: inline-block; border-top: .09em solid currentColor; line-height: 1.05; padding: 0 .12em; margin-left: -.05em; }
+.rad-i { font-size: .6em; margin-right: -.25em; position: relative; top: -.1em; }
+
