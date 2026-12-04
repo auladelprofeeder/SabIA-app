@@ -54,7 +54,21 @@ def unir(segs):
         else:
             out.append(dict(s))
     return out
+RE_RAIZ = re.compile(
+    r'(?:(?<![0-9A-Za-z)])<sup>(\d+|[a-z])</sup>)?'
+    r'([√∛∜])'
+    r'(?:\(([^()]*)\)|\{([^{}]*)\}|(\d+(?:[.,]\d+)*|[A-Za-z]))')
+IDX_RAIZ = {'∛': '3', '∜': '4'}
 
+
+def raices(h):
+    def f(m):
+        idx = m.group(1) or IDX_RAIZ.get(m.group(2), '')
+        rad = m.group(3) or m.group(4) or m.group(5)
+        i = '<sup class="rad-i">%s</sup>' % idx if idx else ''
+        return ('<span class="rad">%s<span class="rad-s">√</span>'
+                '<span class="rad-c">%s</span></span>' % (i, rad))
+    return RE_RAIZ.sub(f, h)
 
 def numeros(txt):
     t = txt.replace('–', '-')
@@ -206,7 +220,7 @@ def a_html(segs):
         if s['i']:
             t = '<i>%s</i>' % t
         partes.append(t)
-    return ''.join(partes)
+        return raices(''.join(partes))
 
 
 def tabla_html(tbl, doc, carpeta_img, prefijo, ruta):
