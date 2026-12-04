@@ -58,3 +58,4 @@
 .doc-table { border-collapse: collapse; width: 100%; font-size: .95rem; }
 .doc-table th, .doc-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; }
 .doc-table th { background: #ede9fe; }
+sup { font-size: .75em; line-height: 0; }
