@@ -36,6 +36,24 @@ RE_JC = re.compile(r'^\s*Justificaci[oó]n\s+correcta\s*:\s*', re.I)
 RE_JI = re.compile(r'^\s*Justificaci[oó]n\s+incorrecta\s*:\s*', re.I)
 
 AVISOS = []
+SUP_UNI = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ', '0123456789+-n')
+RE_SUP_UNI = re.compile('[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ]+')
+RE_CARET = re.compile(r'\^(?:\(([^()]*)\)|\{([^{}]*)\}|([-+]?(?:\d+|[A-Za-z])))')
+
+
+def exp_html(t):
+    t = RE_CARET.sub(lambda m: '<sup>%s</sup>' % (m.group(1) or m.group(2) or m.group(3)), t)
+    return RE_SUP_UNI.sub(lambda m: '<sup>%s</sup>' % m.group(0).translate(SUP_UNI), t)
+
+
+def unir(segs):
+    out = []
+    for s in segs:
+        if out and 't' in s and 't' in out[-1] and all(s[k] == out[-1][k] for k in ('b', 'i', 'sup', 'sub')):
+            out[-1] = dict(out[-1], t=out[-1]['t'] + s['t'])
+        else:
+            out.append(dict(s))
+    return out
 
 
 def numeros(txt):
@@ -87,7 +105,6 @@ def guardar_imagen(doc, rid, carpeta_img, prefijo, ruta):
     carpeta_img.mkdir(parents=True, exist_ok=True)
     (carpeta_img / nombre).write_bytes(datos)
     return (carpeta_img / nombre).as_posix()
-
 
 def segmentos(p, doc, carpeta_img, prefijo, ruta):
     segs = []
@@ -171,15 +188,17 @@ def limpiar(segs):
 
 def a_html(segs):
     partes = []
-    for s in limpiar(segs):
+    for s in unir(limpiar(segs)):
         if 'img' in s:
             partes.append('<img src="%s" alt="">' % s['img'])
             continue
         t = html.escape(s['t'], quote=False)
-        t = re.sub(r'\^(\{[^}]*\}|[-+]?[0-9A-Za-z]+)', lambda m: '<sup>%s</sup>' % m.group(1).strip('{}'), t)
         t = t.replace('\n', '<br>')
         if s['sup']:
-            t = '<sup>%s</sup>' % t
+            if t.strip():
+                t = '<sup>%s</sup>' % t
+        else:
+            t = exp_html(t)
         if s['sub']:
             t = '<sub>%s</sub>' % t
         if s['b']:
