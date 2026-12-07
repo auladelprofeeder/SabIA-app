@@ -324,6 +324,90 @@
         "facil": "Agente en práctica",
         "medio": "Agente en misión",
         "dificil": "Agente de élite"
+       }
+      },
+      {
+      "id": "s1-e27",
+      "guia": 5,
+      "codigo": "S1-E27",
+      "titulo": "¡Saltos de múltiplos!",
+      "lema": "Cuenta de n en n y descubre los múltiplos",
+      "niveles": {
+        "facil": "Salto a salto",
+        "medio": "Cazador de múltiplos",
+        "dificil": "Rey de los múltiplos"
+      }
+    },
+    {
+      "id": "s2-e28",
+      "guia": 5,
+      "codigo": "S2-E28",
+      "titulo": "Detectives de divisores",
+      "lema": "Busca todas las parejas de factores",
+      "niveles": {
+        "facil": "Detective en prácticas",
+        "medio": "Cazador de parejas",
+        "dificil": "Inspector de divisores"
+      }
+    },
+    {
+      "id": "s2-e29",
+      "guia": 5,
+      "codigo": "S2-E29",
+      "titulo": "Trucos secretos de la divisibilidad",
+      "lema": "¿Es divisible? Lo sabrás sin dividir",
+      "niveles": {
+        "facil": "Espía novato",
+        "medio": "Agente de los criterios",
+        "dificil": "Maestro de la divisibilidad"
+      }
+    },
+    {
+      "id": "s3-e30",
+      "guia": 5,
+      "codigo": "S3-E30",
+      "titulo": "Primos al rescate",
+      "lema": "¿Primo o compuesto? ¡Descúbrelo!",
+      "niveles": {
+        "facil": "Primos a la vista",
+        "medio": "Rescatista de primos",
+        "dificil": "Capitán de los primos"
+      }
+    },
+    {
+      "id": "s4-e31",
+      "guia": 5,
+      "codigo": "S4-E31",
+      "titulo": "Desarma los números",
+      "lema": "Descompón en factores primos, pieza por pieza",
+      "niveles": {
+        "facil": "Desarmador novato",
+        "medio": "Mecánico de números",
+        "dificil": "Ingeniero de factores"
+      }
+    },
+    {
+      "id": "s4-e32",
+      "guia": 5,
+      "codigo": "S4-E32",
+      "titulo": "Superpoderes con potencias",
+      "lema": "Escribe factores repetidos con exponentes",
+      "niveles": {
+        "facil": "Exponentes al descubierto",
+        "medio": "Escribo con exponentes",
+        "dificil": "Supercampeón de exponentes"
+      }
+    },
+    {
+      "id": "s5-e33",
+      "guia": 5,
+      "codigo": "S5-E33",
+      "titulo": "El gran reto de los números",
+      "lema": "Todo lo que sabes en una sola misión",
+      "niveles": {
+        "facil": "Calentamiento de campeones",
+        "medio": "Reto de campeones",
+        "dificil": "La gran final"
       }
     }  
   ]
