@@ -27,7 +27,7 @@ M_OMATH = '{http://schemas.openxmlformats.org/officeDocument/2006/math}oMath'
 RE_MIN = re.compile(r'^\s*Minutos\s*:\s*(\d+)', re.I)
 RE_OMITIR = re.compile(r'^\s*(T[ií]tulo|Inicio|Fin)\s*:', re.I)
 RE_CTX = re.compile(r'^\s*Contexto\s*:\s*', re.I)
-RE_SIT = re.compile(r'^\s*Situaci[oó]n\s+para\s+las\s+preguntas\s+([\d,\s\-–y]+?)\s*:\s*', re.I)
+RE_SIT = re.compile(r'^\s*Situaci[oó]n\s+para\s+la[s]?\s+preguntas?\s+([^:]{1,40}?)\s*:\s*', re.I)
 RE_MISMO = re.compile(r'^\s*Mismo\s+contexto\b', re.I)
 RE_PREG = re.compile(r'^\s*Pregunta\s*(\d+)\s*[:.]\s*', re.I)
 RE_OPC = re.compile(r'^\s*([A-Da-d])\s*[\)\.\-]\s*')
@@ -72,6 +72,7 @@ def raices(h):
 
 def numeros(txt):
     t = txt.replace('–', '-')
+    t = re.sub(r'(\d)\s+(?:a|al|hasta)\s+(\d)', r'\1-\2', t, flags=re.I)
     out = set()
     for a, b in re.findall(r'(\d+)\s*-\s*(\d+)', t):
         out.update(range(int(a), int(b) + 1))
