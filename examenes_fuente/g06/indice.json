@@ -409,6 +409,66 @@
         "medio": "Reto de campeones",
         "dificil": "La gran final"
       }
-    }  
+    },
+    {
+      "id": "s1-e34",
+      "guia": 6,
+      "codigo": "S1-E34",
+      "titulo": "Cazadores de divisores",
+      "lema": "Encuentra el mayor divisor que comparten",
+      "niveles": {
+        "facil": "Rastreador de divisores",
+        "medio": "Explorador de factores comunes",
+        "dificil": "Rey del MCD"
+      }
+    },
+    {
+      "id": "s1-e35",
+      "guia": 6,
+      "codigo": "S1-E35",
+      "titulo": "Maestros del reparto",
+      "lema": "Reparte, corta y agrupa sin que sobre nada",
+      "niveles": {
+        "facil": "Reparto sin sobras",
+        "medio": "Corto y agrupo",
+        "dificil": "Arquitectos de terrenos"
+      }
+    },
+    {
+      "id": "s2-e36",
+      "guia": 6,
+      "codigo": "S2-E36",
+      "titulo": "Aventura de los múltiplos",
+      "lema": "El primer número donde todos coinciden",
+      "niveles": {
+        "facil": "Múltiplos en común",
+        "medio": "Explorador del MCM",
+        "dificil": "Conquistador del MCM"
+      }
+    },
+    {
+      "id": "s2-e37",
+      "guia": 6,
+      "codigo": "S2-E37",
+      "titulo": "¡Misión coincidir!",
+      "lema": "¿Cuándo vuelven a encontrarse?",
+      "niveles": {
+        "facil": "¿Cuándo coincidimos?",
+        "medio": "Relojes y horarios",
+        "dificil": "Agentes de la coincidencia"
+      }
+    },
+    {
+      "id": "s3-e38",
+      "guia": 6,
+      "codigo": "S3-E38",
+      "titulo": "MCD o MCM: ¡el gran duelo!",
+      "lema": "Elige tu herramienta y gana el duelo",
+      "niveles": {
+        "facil": "Elijo mi herramienta",
+        "medio": "Duelo de estrategias",
+        "dificil": "Campeón del gran duelo"
+      }
+    } 
   ]
 }
