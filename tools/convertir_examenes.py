@@ -241,7 +241,7 @@ def limpiar(segs):
     return [s for s in out if 'img' in s or s['t']]
 
 
-def a_html(segs):
+ddef a_html(segs):
     partes = []
     for s in unir(limpiar(segs)):
         if 'img' in s:
@@ -261,7 +261,7 @@ def a_html(segs):
         if s['i']:
             t = '<i>%s</i>' % t
         partes.append(t)
-        return raices(''.join(partes))
+    return raices(''.join(partes))
 
 
 def tabla_html(tbl, doc, carpeta_img, prefijo, ruta):
