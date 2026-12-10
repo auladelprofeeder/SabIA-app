@@ -60,7 +60,6 @@ RE_RAIZ = re.compile(
     r'(?:\(([^()]*)\)|\{([^{}]*)\}|(\d+(?:[.,]\d+)*|[A-Za-z]))')
 IDX_RAIZ = {'∛': '3', '∜': '4'}
 
-
 def raices(h):
     def f(m):
         idx = m.group(1) or IDX_RAIZ.get(m.group(2), '')
@@ -69,6 +68,30 @@ def raices(h):
         return ('<span class="rad">%s<span class="rad-s">√</span>'
                 '<span class="rad-c">%s</span></span>' % (i, rad))
     return RE_RAIZ.sub(f, h)
+
+LOGICOS = '∧∨¬⇒⇔⇐↔→≡∀∃∴'
+RE_LOGICO = re.compile('[%s]' % LOGICOS)
+ATAJOS_LOGICA = [
+    (re.compile(r'&lt;=&gt;'), '⇔'),
+    (re.compile(r'&lt;-&gt;'), '↔'),
+    (re.compile(r'=&gt;'), '⇒'),
+    (re.compile(r'/\\'), '∧'),
+    (re.compile(r'\\/'), '∨'),
+    (re.compile(r'~(?=[A-Za-z(])'), '¬'),
+]
+SYM_SYMBOL = {
+    0xD9: '∧', 0xDA: '∨', 0xD8: '¬', 0xDE: '⇒', 0xDB: '⇔', 0xDC: '⇐',
+    0xAB: '↔', 0xAE: '→', 0xAC: '←', 0x22: '∀', 0x24: '∃', 0x5C: '∴',
+    0xBA: '≡', 0xB9: '≠', 0xA3: '≤', 0xB3: '≥', 0xB1: '±', 0xB4: '×',
+    0xB8: '÷', 0xCE: '∈', 0xCF: '∉', 0xC7: '∩', 0xC8: '∪', 0xCC: '⊂',
+    0xCD: '⊆', 0xC6: '∅', 0xA5: '∞', 0xD6: '√',
+}
+
+
+def simbolos(t):
+    for rx, s in ATAJOS_LOGICA:
+        t = rx.sub(s, t)
+    return RE_LOGICO.sub(lambda m: '<span class="lg">%s</span>' % m.group(0), t)
 
 def numeros(txt):
     t = txt.replace('–', '-')
