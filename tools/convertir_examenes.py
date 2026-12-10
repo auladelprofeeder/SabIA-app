@@ -241,7 +241,7 @@ def limpiar(segs):
     return [s for s in out if 'img' in s or s['t']]
 
 
-ddef a_html(segs):
+def a_html(segs):
     partes = []
     for s in unir(limpiar(segs)):
         if 'img' in s:
