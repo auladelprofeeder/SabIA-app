@@ -169,6 +169,23 @@ def segmentos(p, doc, carpeta_img, prefijo, ruta):
                 segs.append(dict(fmt, t='\n'))
             elif tag == qn('w:noBreakHyphen'):
                 segs.append(dict(fmt, t='-'))
+            elif tag == qn('w:sym'):
+                fuente = (ch.get(qn('w:font')) or '').lower()
+                try:
+                    cod = int(ch.get(qn('w:char')) or '0', 16)
+                except ValueError:
+                    cod = 0
+                if fuente == 'symbol':
+                    simb = SYM_SYMBOL.get(cod & 0xFF)
+                elif 'wingding' in fuente or 'webding' in fuente:
+                    simb = None
+                else:
+                    simb = chr(cod) if 0 < cod < 0xF000 else None
+                if simb:
+                    segs.append(dict(fmt, t=simb))
+                else:
+                    aviso(ruta, 'Hay un símbolo de Word (fuente %s, código %s) que no se reconoce. '
+                          'Reemplázalo con Insertar > Símbolo, fuente "Cambria Math".' % (fuente or '?', ch.get(qn('w:char'))), 'warning')
             elif tag == qn('w:drawing'):
                 for b in ch.iter(A_BLIP):
                     rid = b.get(R_EMBED)
