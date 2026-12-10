@@ -253,7 +253,7 @@ def a_html(segs):
             if t.strip():
                 t = '<sup>%s</sup>' % t
         else:
-            t = exp_html(t)
+            t = exp_html(simbolos(t))
         if s['sub']:
             t = '<sub>%s</sub>' % t
         if s['b']:
